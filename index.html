@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pritam Saha | Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* View Project Button */
+        .view-project-btn {
+            font-size: 16px;
+            padding: 10px 15px;
+            background: #f8b400;
+            color: #000;
+            border: none;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: 0.3s ease-in-out;
+        }
+        .view-project-btn:hover {
+            background: #ffd700;
+        }
+    
+        /* Project Modal */
+        .project-modal {
+            display: none;
+            position: static;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, #333, #333);
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            border-radius: 20px;
+            margin-top: 10px;
+    
+        }
+    
+        .project-content {
+            background: rgb(111, 109, 109);
+            padding: 20px;
+            border-radius: 20px;
+            max-width: 90%;
+            max-height: 80%;
+            overflow: hidden;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 30px;
+        }
+    
+        /* Image Container */
+        .image-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;  /* Space between images */
+            max-height: 300px; /* Fixed height */
+            overflow-y: auto;  /* Scroll inside the container */
+            padding-right: 10px; /* To avoid scrollbar overlap */
+        }
+    
+        .image-container img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 10px;
+            display: block;
+            margin: auto;
+        }
+    
+        /* Scrollbar Styling */
+        .image-container::-webkit-scrollbar {
+            width: 10px;
+        }
+    
+        .image-container::-webkit-scrollbar-thumb {
+            background: #f8b400;
+            border-radius: 10px;
+        }
+    
+        .image-container::-webkit-scrollbar-track {
+            background: #9d9a9a;
+        }
+    
+        /* Close Button */
+        .close-btn {
+            font-size: 18px;
+            background: rgb(249, 245, 245);
+            border: none;
+            padding: 12px 20px;
+            cursor: pointer;
+            margin-top: 20px;
+            border-radius: 8px;
+            transition: background 0.3s ease-in-out;
+        }
+    
+        .close-btn:hover {
+            background: #f8b400;
+        }
+    
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            .project-content {
+                max-width: 85%;
+            }
+            .image-container {
+                max-height: 300px;
+            }
+            .image-container img {
+                max-width: 100%;
+            }
+            
+            .close-btn:hover {
+            background: #f8b400;
+            }
+        }
+    </style>
+    <style>
+       
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #0a0a0a;
+            color: white;
+            text-align: center;
+        }
+
+        header {
+            background: linear-gradient(90deg, #333, #000);
+            padding: 10px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0px 4px 15px rgba(255, 255, 255, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar {
+            display: flex;
+            gap: 15px;
+        }
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s ease-in-out;
+            padding: 5px 10px;
+        }
+        .navbar a:hover {
+            color: #f8b400;
+        }
+        .photo-section {
+            margin-top: 80px;
+        }
+        .photo-section img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #f8b400;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        .section {
+            background: #181818;
+            margin: 20px;
+            padding: 30px;
+            width: 70%;
+            max-width: 900px;
+            border-radius: 12px;
+            box-shadow: 0px 0px 20px rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease-in-out;
+        }
+        .section:hover {
+            transform: scale(1.05);
+        }
+        h2 {
+            color: #f8b400;
+        }
+        p {
+            font-size: 18px;
+        }
+        ul {
+            text-align: left;
+            list-style-type: none;
+            padding: 0;
+        }
+        .project-card {
+            background: #222;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0px 0px 15px rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease-in-out;
+        }
+        .project-card:hover {
+            transform: scale(1.03);
+        }
+        .project-card h3 {
+            color: #f8b400;
+        }
+        .certificate-section {
+            margin: 20px auto;
+            padding: 30px;
+            width: 70%;
+            max-width: 900px;
+            background: #222;
+            border-radius: 12px;
+            box-shadow: 0px 0px 20px rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+        }
+        .certificate-section img {
+            width: 200px;
+            height: auto;
+            filter: blur(3px);
+            transition: filter 0.3s ease-in-out;
+            border-radius: 10px;
+        }
+        .certificate-section img:hover {
+            filter: blur(0);
+        }
+        .certificate-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        .certificate-modal img {
+            width: 90%;
+            max-width: 800px;
+            border-radius: 10px;
+        }
+        .close-btn {
+            font-size: 20px;
+            background: white;
+            border: none;
+            padding: 12px 25px;
+            cursor: pointer;
+            margin-top: 20px;
+            border-radius: 8px;
+            transition: background 0.3s ease-in-out;
+        }
+        .close-btn:hover {
+            background: #f8b400;
+        }
+        @media (max-width: 1024px) {
+            .section, .certificate-section {
+                width: 85%;
+            }
+            header {
+                flex-direction: column;
+                padding: 8px;
+            }
+            .navbar {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .navbar a {
+                font-size: 14px;
+                padding: 5px;
+            }
+        }
+        footer {
+            background-color: #111; /* Dark background */
+            color: #eee; /* Light text color */
+            padding: 10px; /* Reduced padding */
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column; /* Stack elements vertically by default */
+            align-items: center;
+            gap: 10px; /* Space between elements */
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .social-icons a {
+            display: inline-block;
+        }
+
+        .social-icons img, .social-icons i {
+            width: 40px; /* Slightly smaller icons */
+            height: 40px;
+            border-radius: 5px;
+            transition: transform 0.2s ease;
+            filter: invert(70%); /* Adjust icon color for dark background */
+        }
+
+        .social-icons img:hover, .social-icons i:hover {
+            transform: scale(1.1);
+            filter: invert(100%); 
+            width: 30px;
+            height: 30px;
+            /* Adjust icon color for dark background */
+        }
+        @media (min-width: 601px) {
+            .social-icons img, .social-icons i {
+                width: 35px; /* Slightly larger icons on desktop (optional) */
+                height: 35px;
+            }
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-item { /* New class for contact info items */
+            display: flex; /* Use flexbox for icon and text */
+            align-items: center; /* Vertically align icon and text */
+            gap: 10px; /* Space between icon and text */
+        }
+
+        .contact-info a {
+            color: #eee;
+            text-decoration: none;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-item i { /* Style the icons */
+            width: 20px; /* Adjust icon size as needed */
+            height: 20px;
+            filter: invert(70%); /* Adjust icon color for dark background */
+        }
+
+        .contact-info a:hover .contact-item i{
+            filter: invert(100%); /* Adjust icon color for dark background */
+        }
+
+        /* Media query for larger screens (desktop) */
+        @media (min-width: 601px) {
+            .footer-content {
+                flex-direction: row; /* Arrange elements horizontally */
+                justify-content: space-around; /* Distribute space evenly */
+                align-items: center; /* Vertically center */
+            }
+
+            .contact-info {
+                align-items: flex-start; /* Align contact info to the left */
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div>Welcome To My Portfolio</div>
+        <nav class="navbar">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#certificates">Certificates</a>
+        </nav>
+    </header>
+    <div class="photo-section">
+        <img src="profile.jpeg" alt="Pritam Saha">
+    </div>
+    <div class="container">
+        <div class="section" id="about">
+            <h2>About Me</h2>
+            <p>Hello! I'm Pritam Saha, a passionate and dedicated developer from Paschim Medinipur, Midnapore City. Currently pursuing my B.Tech in Information Technology (final year), I specialize in both frontend and backend development. My expertise includes C, Java, Python, MySQL, HTML, CSS, and JavaScript, allowing me to build dynamic and efficient applications. Beyond coding, I find joy in gardening and exploring new aspects of the environment, always eager to learn and innovate. Let's create something amazing together! <br>🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀</p>
+        </div>
+        <div class="section" id="skills">
+            <h2>Skills</h2>
+            
+                <li>C</li> <br>
+                <li>Java</li><br>
+                <li>JavaScript</li><br>
+                <li>Python</li><br>
+                <li>HTML</li><br>
+                <li>CSS</li><br>
+                <li>MySQL</li>
+            
+        </div>
+        <div class="section" id="projects">
+            <h2>Education</h2>
+            <p>
+                
+                📌📌 Higher Secondary Education (10th & 12th Board)
+                Mohonanada Vidyamandir <br>
+                📌📌 B.Tech in Information Technology (fianl Year)
+                Techno Main Salt Lake </p>
+        </div>
+        <div class="section" id="projects">
+       
+                <h2>Projects</h2>
+            
+                <h3>📌 Children Mental Health Well-being</h3>
+                <p>
+                    A comprehensive online platform to help parents assess and improve their children's mental health.
+                    The system includes a structured questionnaire that evaluates a child’s psychological well-being 
+                    and provides AI-driven recommendations.
+                </p>
+                <ul>
+                    <li>🧠 Mental Health Assessment with structured questions.</li>
+                    <li>🤖 AI-driven personalized solutions.</li>
+                    <li>👨‍⚕️ Online consultation with expert psychologists.</li>
+                    <li>💬 Real-time chat support.</li>
+                    <li>📊 Progress tracking with graphical representation.</li>
+                </ul>
+                
+
+              <!-- View Project Button -->
+<button class="view-project-btn" onclick="openProject('projectModalChildren')">View Project</button>
+
+<!-- Project Modal -->
+<div class="project-modal" id="projectModalChildren">
+    <div class="project-content" id="projectModalChildren">
+        <h2>Project Gallery</h2>
+        <div class="image-container">
+            <img src="portfolio images/mental.png" alt="Project 1">
+            <img src="portfolio images/mental_form.png" alt="Project 2">
+            <img src="portfolio images/mental_chat.png" alt="Project 3">
+            <img src="portfolio images/mental_ques.png" alt="Project 4">
+            <img src="portfolio images/report.png" alt="Project 5">
+            <img src="portfolio images/print.png" alt="Project 5">
+        </div>
+        <button class="close-btn" onclick="closeProject('projectModalChildren')">Back</button>
+    </div>
+  
+</div>
+<h3> <a href="https://prismatic-selkie-e6b850.netlify.app/" target="_blank">Project URL</a></h3>
+            <br>
+                <h3>📌 Traders Corner</h3>
+                <p>
+                Traders Corner is a dynamic and intuitive platform built for aspiring and seasoned traders. It offers an easy-to-navigate interface for tracking stocks, managing portfolios, and staying updated with market trends in real time. ⚡
+                </p>
+                <ul>
+                    <li>📊 Real-time stock data visualization</li>
+                    <li>🗃️ Watchlist and portfolio management</li>
+                    <li>🔐 Secure and responsive user interface</li>
+                    <li>🧠 Educational content for beginners</li>
+                    <li>📱 Fully responsive, user-friendly UI.</li>
+                </ul>
+                <button class="view-project-btn" onclick="openProject('projectModalRestaurant')">View Project</button>
+
+<!-- Project Modal -->
+<div class="project-modal" id="projectModalRestaurant">
+    <div class="project-content">
+        <h2>Project Gallery</h2>
+        <div class="image-container">
+            <img src="portfolio images/trade1.png" alt="Project 1">
+            <img src="portfolio images/trade2.png" alt="Project 2">
+            <img src="portfolio images/trade3.png" alt="Project 3">
+            <img src="portfolio images/trade4.png" alt="Project 4">
+            <img src="portfolio images/trade5.png" alt="Project 5">
+            <img src="portfolio images/trade6.png" alt="Project 6">
+            <img src="portfolio images/trade7.png" alt="Project 7">
+            <img src="portfolio images/trade8.png" alt="Project 8">
+            <img src="portfolio images/trade9.png" alt="Project 9">
+            <img src="portfolio images/trade10.png" alt="Project 10">
+            <img src="portfolio images/trade11.png" alt="Project 11">
+            <img src="portfolio images/trade12.png" alt="Project 12">
+        </div>
+        <button class="close-btn" onclick="closeProject('projectModalRestaurant')">Back</button>
+    </div>
+  
+</div>
+<h3> <a href="https://traders-corner-by-ps.onrender.com/" target="_blank">Project URL</a></h3>
+            <br>
+                <h3>📌 Restaurant Website</h3>
+                <p>
+                    A fully responsive and feature-rich food delivery website that allows users to browse and order 
+                    their favorite dishes online, ensuring quick delivery and seamless transactions.
+                </p>
+                <ul>
+                    <li>🍕 Wide range of food categories (pizzas, burgers, ice creams, etc.).</li>
+                    <li>🛒 Online ordering system with a smooth cart experience.</li>
+                    <li>💳 Secure payment integration via Razorpay.</li>
+                    <li>📍 Real-time order tracking for customer convenience.</li>
+                    <li>📱 Fully responsive, user-friendly UI.</li>
+                </ul>
+                <button class="view-project-btn" onclick="openProject('projectModalRestaurant')">View Project</button>
+
+<!-- Project Modal -->
+<div class="project-modal" id="projectModalRestaurant">
+    <div class="project-content">
+        <h2>Project Gallery</h2>
+        <div class="image-container">
+            <img src="portfolio images/hotel1.jpeg" alt="Project 1">
+            <img src="portfolio images/hotel2.jpeg" alt="Project 2">
+            <img src="portfolio images/hotel3.jpeg" alt="Project 3">
+            <img src="portfolio images/hotel4.jpeg" alt="Project 4">
+            <img src="portfolio images/hotel5.jpeg" alt="Project 5">
+            <img src="portfolio images/hotel6.jpeg" alt="Project 6">
+            <img src="portfolio images/hotel7.jpeg" alt="Project 7">
+            <img src="portfolio images/hotel8.jpeg" alt="Project 8">
+            <img src="portfolio images/hotel9.jpeg" alt="Project 9">
+            <img src="portfolio images/hotel10.jpeg" alt="Project 10">
+            <img src="portfolio images/hotel11.jpeg" alt="Project 11">
+            <img src="portfolio images/hotel12.jpeg" alt="Project 12">
+        </div>
+        <button class="close-btn" onclick="closeProject('projectModalRestaurant')">Back</button>
+    </div>
+  
+</div>
+<h3> <a href="https://66a7e3b9a2cb3f5d0c8d136e--stalwart-tiramisu-8ce04a.netlify.app/" target="_blank">Project URL</a></h3>
+                <br>
+            
+                <h3>📌 Job Portal</h3>
+                <p>
+                    A dynamic and interactive job marketplace designed to connect job seekers and employers efficiently.
+                </p>
+                <h4>🔹 Job Seeker Features:</h4>
+                <ul>
+                    <li>📄 Profile creation and job application.</li>
+                    <li>🔎 Advanced job search with filters.</li>
+                    <li>📬 Job recommendations based on skills.</li>
+                </ul>
+                
+                <h4>🔹 Employer Features:</h4>
+                <ul>
+                    <li>🏢 Post job vacancies and manage applicants.</li>
+                    <li>📑 Shortlist and communicate with candidates.</li>
+                </ul>
+            
+                <h4>🔹 Admin Panel:</h4>
+                <ul>
+                    <li>👥 Manages users (job seekers & recruiters).</li>
+                    <li>🔍 Monitors job postings & applications.</li>
+                    <li>🔒 Ensures security and smooth operations.</li>
+                </ul>
+
+                <button class="view-project-btn" onclick="openProject('projectModalJob')">View Project</button>
+
+<!-- Project Modal -->
+            <div class="project-modal" id="projectModalJob">
+                <div class="project-content">
+                     <h2>Project Gallery</h2>
+                        <div class="image-container">
+                            <img src="portfolio images/job 1.png" alt="Project 1">
+                            <img src="portfolio images/job2.png" alt="Project 2">
+                            <img src="portfolio images/job3.png" alt="Project 3">
+                            <img src="portfolio images/job4.png" alt="Project 4">
+                            <img src="portfolio images/job5.png" alt="Project 5">
+                            <img src="portfolio images/job6.png" alt="Project 6">
+                            <img src="portfolio images/job7.png" alt="Project 7">
+                            <img src="portfolio images/job8.png" alt="Project 8">
+                        </div>
+            <button class="close-btn" onclick="closeProject('projectModalJob')">Back</button>
+                </div>
+
+            </div>
+            <h3> <a href="https://job-portal-4-m3ls.onrender.com/" target="_blank">Project URL</a></h3>
+            
+                <h3>📌 Tic Tac Toe Game</h3>
+                <p>A fully responsive android development project . Its need two players for perfrom the game .</p>
+                <ul>
+                    <li>👥 Only two player can play at a time</li>
+                    <li>🔍 Java language is use for making this game.</li>
+                    <li>📱Fully Android Development Project </li>
+                </ul>
+                
+                <button class="view-project-btn" onclick="openProject('projectModalGame')">View Project</button>
+
+<!-- Project Modal -->
+            <div class="project-modal" id="projectModalGame">
+                <div class="project-content">
+                     <h2>Project Gallery</h2>
+                        <div class="image-container">
+                            <img src="portfolio images/game1.jpeg" alt="Project 1">
+                            <img src="portfolio images/game2.jpeg" alt="Project 2">
+                            <img src="portfolio images/game3.jpeg" alt="Project 3">
+                            <img src="portfolio images/game4.jpeg" alt="Project 4">
+                            
+                        </div>
+            <button class="close-btn" onclick="closeProject('projectModalGame')">Back</button>
+                </div>
+            </div>
+                
+           
+            
+</div>
+
+   
+        <h2 id="certificates">My Certificates</h2>
+        <div class="certificate-section" onclick="openCertificate('c.jpg')">
+            <img src="c.jpg" alt="Blurred Certificate Preview">
+            <p>C certificate</p>
+        </div>
+        <div class="certificate-section" onclick="openCertificate('java.jpg')">
+            <img src="java.jpg" alt="Blurred Certificate Preview">
+            <p>Java certificate</p>
+        </div>
+        <div class="certificate-section" onclick="openCertificate('Python.jpg')">
+            <img src="Python.jpg" alt="Blurred Certificate Preview">
+            <p>Python certificate</p>
+        </div>
+        <div class="certificate-section" onclick="openCertificate('DBMS.jpg')">
+            <img src="DBMS.jpg" alt="Blurred Certificate Preview">
+            <p>DBMS certificate</p>
+        </div>
+        <div class="certificate-section" onclick="openCertificate('hackathon.jpg')">
+            <img src="hackathon.jpg" alt="Blurred Certificate Preview">
+            <p>hackathon certificate</p>
+        </div>
+        <div class="certificate-section" onclick="openCertificate('CSS HTML.jpeg')">
+            <img src="CSS HTML.jpeg" alt="Blurred Certificate Preview">
+            <p>CSS and JavaScript certificate</p>
+        </div>
+    </div>
+
+    <div class="certificate-modal" id="certificateModal">
+        <img id="fullCertificate" src="" alt="Certificate">
+        <button class="close-btn" onclick="closeCertificate()">Back</button>
+    </div>
+    <footer>
+        <div class="footer-content">
+            <div class="social-icons">
+                <a href="https://www.instagram.com/pritamsaha9810?igsh=dTB5bmMzd2l2c2o4" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.facebook.com/share/19tD2wbhxT/" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-facebook"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/pritam-saha-a72972239?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+            </div>
+            <div class="footer-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>  <a href="tel:8116745880">+91  8116745880</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i> <a href="mailto:pritamsaha7120@gmail.com">pritamsaha7120@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <p>Thanks For Visiting My Portfolio 😊😊😊</p>
+    </footer>
+
+    <script>
+        function openCertificate(imageSrc) {
+            document.getElementById("fullCertificate").src = imageSrc;
+            document.getElementById("certificateModal").style.display = "flex";
+        }
+        function closeCertificate() {
+            document.getElementById("certificateModal").style.display = "none";
+        }
+    </script>
+    <script>
+        function openProject(modalId) {
+            document.getElementById(modalId).style.display = "flex";
+        }
+        
+        function closeProject(modalId) {
+            document.getElementById(modalId).style.display = "none";
+        }
+    </script>
+    
+</body>
+</html>
